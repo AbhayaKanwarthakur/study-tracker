@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Card, Button } from '../components/Common';
 import { useStore } from '../store/store';
 import { calculateWeeklyStudyHours, exportToCSV } from '../utils/calculations';
@@ -282,7 +282,7 @@ const WeeklyReview = () => {
                 <input
                   type="number"
                   value={goalData.targetHours}
-                  onChange={(e) => setGoalData({ ...goalData, targetHours: e.target.value })}
+                  onChange={(e) => setGoalData({ ...goalData, targetHours: Number(e.target.value) })}
                   className="input-field"
                 />
               </div>
@@ -293,7 +293,7 @@ const WeeklyReview = () => {
                 <input
                   type="number"
                   value={goalData.targetProblems}
-                  onChange={(e) => setGoalData({ ...goalData, targetProblems: e.target.value })}
+                  onChange={(e) => setGoalData({ ...goalData, targetProblems: Number(e.target.value) })}
                   className="input-field"
                 />
               </div>

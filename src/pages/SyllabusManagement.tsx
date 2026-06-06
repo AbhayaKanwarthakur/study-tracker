@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Card, Button, ProgressBar, Select } from '../components/Common';
+import { useState } from 'react';
+import { Card, ProgressBar } from '../components/Common';
 import { useStore } from '../store/store';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -29,23 +29,6 @@ const SyllabusManagement = () => {
         return 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300';
       default:
         return 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300';
-    }
-  };
-
-  const getStatusLabel = (status: string) => {
-    switch (status) {
-      case 'not-started':
-        return 'Not Started';
-      case 'in-progress':
-        return 'In Progress';
-      case 'completed':
-        return 'Completed';
-      case 'revised-once':
-        return 'Revised Once';
-      case 'revised-twice':
-        return 'Revised Twice';
-      default:
-        return status;
     }
   };
 

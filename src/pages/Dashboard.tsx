@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { Flame, Clock, TrendingUp, Target, AlertCircle, Zap } from 'lucide-react';
+import { useMemo } from 'react';
+import { Flame, Clock, TrendingUp, Target, Zap } from 'lucide-react';
 import { Card, StatCard, ProgressBar } from '../components/Common';
 import { useStore } from '../store/store';
 import {

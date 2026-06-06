@@ -4,11 +4,12 @@ interface CardProps {
   children: React.ReactNode;
   className?: string;
   header?: React.ReactNode;
+  onClick?: () => void;
 }
 
-export const Card: React.FC<CardProps> = ({ children, className = '', header }) => {
+export const Card: React.FC<CardProps> = ({ children, className = '', header, onClick }) => {
   return (
-    <div className={`card ${className}`}>
+    <div className={`card ${className}`} onClick={onClick}>
       {header && <div className="card-header">{header}</div>}
       <div className="card-body">{children}</div>
     </div>
