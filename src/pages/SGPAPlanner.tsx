@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, Input, Button } from '../components/Common';
 import { useStore } from '../store/store';
 import { calculateSGPA } from '../utils/calculations';
@@ -142,7 +142,7 @@ const SGPAPlanner = () => {
                 min="0"
                 max="100"
                 value={formData.midSem}
-                onChange={(e) => setFormData({ ...formData, midSem: e.target.value })}
+                onChange={(e) => setFormData({ ...formData, midSem: parseFloat(e.target.value) || 0 })}
               />
               <Input
                 type="number"
@@ -150,7 +150,7 @@ const SGPAPlanner = () => {
                 min="0"
                 max="100"
                 value={formData.assignment}
-                onChange={(e) => setFormData({ ...formData, assignment: e.target.value })}
+                onChange={(e) => setFormData({ ...formData, assignment: parseFloat(e.target.value) || 0 })}
               />
               <Input
                 type="number"
@@ -158,7 +158,7 @@ const SGPAPlanner = () => {
                 min="0"
                 max="100"
                 value={formData.lab}
-                onChange={(e) => setFormData({ ...formData, lab: e.target.value })}
+                onChange={(e) => setFormData({ ...formData, lab: parseFloat(e.target.value) || 0 })}
               />
               <Input
                 type="number"
@@ -166,7 +166,7 @@ const SGPAPlanner = () => {
                 min="0"
                 max="100"
                 value={formData.endSem}
-                onChange={(e) => setFormData({ ...formData, endSem: e.target.value })}
+                onChange={(e) => setFormData({ ...formData, endSem: parseFloat(e.target.value) || 0 })}
               />
             </div>
 
@@ -210,7 +210,7 @@ const SGPAPlanner = () => {
             </div>
 
             <Button onClick={handleSaveEntry} className="w-full">
-              {currentEntries[selectedSubjectId] ? 'Update Entry' : 'Add Entry'}
+              {selectedSubjectId && currentEntries[selectedSubjectId] ? 'Update Entry' : 'Add Entry'}
             </Button>
           </>
         )}

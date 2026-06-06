@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { Card, ProgressBar, Button } from '../components/Common';
+import { useMemo } from 'react';
+import { Card, ProgressBar } from '../components/Common';
 import { useStore } from '../store/store';
 import { getSubjectProgress } from '../utils/calculations';
 import { BookOpen } from 'lucide-react';

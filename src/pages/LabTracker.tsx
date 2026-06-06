@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Card, Button, Input, Select } from '../components/Common';
 import { useStore } from '../store/store';
 import { Trash2 } from 'lucide-react';

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { AppState, Subject, StudySession, RevisionTask, ProblemRecord, LabRecord, SGPAEntry, DailyGoal, Topic, TopicStatus } from '../types';
+import { AppState, Subject, StudySession, RevisionTask, ProblemRecord, LabRecord, SGPAEntry, DailyGoal, Topic } from '../types';
 import { SUBJECTS, MOTIVATIONAL_QUOTES } from '../data/syllabusData';
 
 const getRandomQuote = () => MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];

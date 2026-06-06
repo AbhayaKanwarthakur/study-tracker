@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Card } from '../components/Common';
 import { useStore } from '../store/store';
 import {
@@ -171,7 +171,7 @@ const Analytics = () => {
                     fill="#8884d8"
                     dataKey="value"
                   >
-                    {subjectProgressData.map((entry, index) => (
+                    {subjectProgressData.map((_entry, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Card, Button, Input, Select } from '../components/Common';
 import { useStore } from '../store/store';
 import { Trash2 } from 'lucide-react';
@@ -116,14 +116,14 @@ const StudyLogger = () => {
             min="0"
             step="0.5"
             value={formData.hoursStudied}
-            onChange={(e) => setFormData({ ...formData, hoursStudied: e.target.value })}
+            onChange={(e) => setFormData({ ...formData, hoursStudied: parseFloat(e.target.value) || 0 })}
           />
           <Input
             type="number"
             label="Problems Solved"
             min="0"
             value={formData.problemsSolved}
-            onChange={(e) => setFormData({ ...formData, problemsSolved: e.target.value })}
+            onChange={(e) => setFormData({ ...formData, problemsSolved: parseInt(e.target.value) || 0 })}
           />
           <Input
             label="Notes"

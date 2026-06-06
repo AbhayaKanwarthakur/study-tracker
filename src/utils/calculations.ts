@@ -1,4 +1,4 @@
-import { StudySession, Subject, SGPAEntry, ProblemRecord } from '../types';
+import { StudySession, Subject, SGPAEntry } from '../types';
 
 export const calculateWeeklyStudyHours = (sessions: StudySession[]): number => {
   const now = new Date();

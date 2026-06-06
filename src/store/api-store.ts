@@ -9,7 +9,6 @@ import {
   labsAPI,
   sgpaAPI,
   goalsAPI,
-  stateAPI,
   healthCheck,
   migrationAPI,
 } from '../api/client';
@@ -486,7 +485,7 @@ export const useAPIStore = create<StoreState>((set, get) => {
 });
 
 // Helper function to update topic in API
-async function updateTopicInAPI(topicId: string, updates: Partial<Topic>) {
+async function updateTopicInAPI(_topicId: string, _updates: Partial<Topic>) {
   // This would need to be implemented in the API
   // For now, we'll just update client-side
   return Promise.resolve();

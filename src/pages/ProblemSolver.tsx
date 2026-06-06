@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, Button, Select, Input } from '../components/Common';
 import { useStore } from '../store/store';
-import { Trash2, TrendingUp } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
 const ProblemSolver = () => {
@@ -163,7 +163,7 @@ const ProblemSolver = () => {
             label="Questions Solved"
             min="0"
             value={formData.questionsSolved}
-            onChange={(e) => setFormData({ ...formData, questionsSolved: e.target.value })}
+            onChange={(e) => setFormData({ ...formData, questionsSolved: parseInt(e.target.value) || 0 })}
           />
           <Input
             type="number"
@@ -171,7 +171,7 @@ const ProblemSolver = () => {
             min="0"
             max="100"
             value={formData.accuracy}
-            onChange={(e) => setFormData({ ...formData, accuracy: e.target.value })}
+            onChange={(e) => setFormData({ ...formData, accuracy: parseInt(e.target.value) || 0 })}
           />
           <Select
             label="Difficulty"
@@ -207,7 +207,7 @@ const ProblemSolver = () => {
                     fill="#8884d8"
                     dataKey="value"
                   >
-                    {difficultyData.map((entry, index) => (
+                    {difficultyData.map((_entry, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
